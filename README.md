@@ -15,8 +15,23 @@ Automated E2E tests for https://www.saucedemo.com using Cypress 15 + JavaScript.
 4. Open visual UI: npx cypress open
 
 ## Test Suites
-- login.cy.js — 2 tests (valid login, invalid login)
-- checkout.cy.js — 2 tests (add to cart, full checkout flow)
+
+| Spec File | Tests | Coverage |
+|---|---|---|
+| login.cy.js | 11 | Valid login, invalid login, locked user, empty fields, error clear, SQL injection, XSS |
+| checkout.cy.js | 9 | Full checkout flow, field validations, cancel navigation |
+| cart.cy.js | 7 | Add item, remove item, multiple items, cart badge, continue shopping |
+| inventory.cy.js | 8 | Product count, sorting, product detail, image/price/button checks |
+| navigation.cy.js | 7 | Logout, burger menu, header visibility, cart badge persistence |
+| negative.cy.js | 9 | Invalid credentials, empty cart, security attacks |
+| **Total** | **51** | |
+
+## Tech Stack
+- Cypress 15
+- JavaScript
+- Page Object Model
+- Fixtures for test data
+- Custom commands
 
 ## Author
 Thamasha Pasidunee
