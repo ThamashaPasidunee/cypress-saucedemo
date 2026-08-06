@@ -11,30 +11,30 @@ describe('Shopping Cart', () => {
     cy.login('standard_user', 'secret_sauce');
   });
 
-  it('TC-005 | should show empty cart badge when no items added', () => {
+  it('TC-021 | should show empty cart badge when no items added', () => {
     InventoryPage.assertCartBadgeNotVisible();
   });
 
-  it('TC-006 | should add single item and update cart badge to 1', () => {
+  it('TC-022 | should add single item and update cart badge to 1', () => {
     InventoryPage.addItemToCart(BACKPACK);
     InventoryPage.assertCartBadgeCount(1);
   });
 
-  it('TC-007 | should add multiple items and show correct badge count', () => {
+  it('TC-023 | should add multiple items and show correct badge count', () => {
     InventoryPage.addItemToCart(BACKPACK);
     InventoryPage.addItemToCart(BIKE);
     InventoryPage.addItemToCart(JACKET);
     InventoryPage.assertCartBadgeCount(3);
   });
 
-  it('TC-008 | should remove item from cart and update badge', () => {
+  it('TC-024 | should remove item from cart and update badge', () => {
     InventoryPage.addItemToCart(BACKPACK);
     InventoryPage.assertCartBadgeCount(1);
     InventoryPage.removeItemFromCart(BACKPACK);
     InventoryPage.assertCartBadgeNotVisible();
   });
 
-  it('TC-009 | should show correct item details in cart', () => {
+  it('TC-025 | should show correct item details in cart', () => {
     InventoryPage.addItemToCart(BACKPACK);
     InventoryPage.goToCart();
     CartPage.assertOnCartPage();
@@ -43,7 +43,7 @@ describe('Shopping Cart', () => {
     CartPage.itemQuantity(0).should('have.text', '1');
   });
 
-  it('TC-010 | should remove item from cart page', () => {
+  it('TC-026 | should remove item from cart page', () => {
     InventoryPage.addItemToCart(BACKPACK);
     InventoryPage.addItemToCart(BIKE);
     InventoryPage.goToCart();
@@ -53,7 +53,7 @@ describe('Shopping Cart', () => {
     CartPage.assertItemInCart('Sauce Labs Bike Light');
   });
 
-  it('TC-011 | continue shopping button returns to inventory', () => {
+  it('TC-027 | continue shopping button returns to inventory', () => {
     InventoryPage.addItemToCart(BACKPACK);
     InventoryPage.goToCart();
     CartPage.clickContinueShopping();
